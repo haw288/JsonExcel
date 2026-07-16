@@ -13,9 +13,10 @@ from services.sekousha_service import SekoushaService
 from models.template import Template
 
 class TemplateAddScreen(ttk.Frame):
-    def __init__(self, master, template_service: 'TemplateService', sekousha_service: 'SekoushaService', on_back):
+    def __init__(self, master, template_service: 'TemplateService', sekousha_service: 'SekoushaService', on_back, on_manage_templates=None):
         super().__init__(master, padding=20)
         self.on_back = on_back
+        self.on_manage_templates = on_manage_templates
         self.template_service = template_service
         self.sekousha_service = sekousha_service
         
@@ -52,7 +53,11 @@ class TemplateAddScreen(ttk.Frame):
         
         header_label = ttk.Label(header_frame, text="新規テンプレート追加", font=fonts.TITLE)
         header_label.grid(row=0, column=1, sticky="")
-                
+
+        if self.on_manage_templates:
+            manage_btn = ttk.Button(header_frame, text="テンプレート管理", bootstyle=INFO, command=self.on_manage_templates)
+            manage_btn.grid(row=0, column=2, sticky=E)
+
         ttk.Separator(self, bootstyle=INFO).pack(fill="x", padx=16, pady=15)
 
         # --- Main Form Container ---
@@ -332,11 +337,7 @@ class TemplateAddScreen(ttk.Frame):
                 Messagebox.show_error(f"ファイルを開けませんでした: {e}", "エラー")
 
     def delete_sheet(self, index):
-        if Messagebox.show_question(
-            "このシートを削除しますか？",
-            "確認",
-            buttons=["いいえ:secondary","はい:info"],
-            localize=False) == "はい":
+        if Messagebox.yesno("このシートを削除しますか？", "確認") == "Yes":
             self.sheets.pop(index)
             self.render_sheets()
             

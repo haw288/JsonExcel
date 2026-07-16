@@ -4,6 +4,7 @@ from ttkbootstrap.constants import *
 from ui.dashboard import DashboardScreen
 from ui.mapping_screen import MappingScreen
 from ui.template_add import TemplateAddScreen
+from ui.template_manage import ManageTemplatesScreen
 from ui import fonts
 from services.export_service import ExportService
 from services.mapping_service import MappingService
@@ -92,12 +93,30 @@ class MainApp(ttk.Window):
         if "mapping" in self.frames:
             self.frames["mapping"].destroy()
             del self.frames["mapping"]
-            
+
+        if "manage_templates" in self.frames:
+            self.frames["manage_templates"].destroy()
+            del self.frames["manage_templates"]
+
         self.frames["template_add"] = TemplateAddScreen(
-            self.container, 
+            self.container,
             self.template_service,
             self.sekousha_service,
             on_back=self.show_mapping,
+            on_manage_templates=self.show_manage_templates,
         )
         self.frames["template_add"].pack(fill=BOTH, expand=YES)
+
+    def show_manage_templates(self):
+        if "template_add" in self.frames:
+            self.frames["template_add"].destroy()
+            del self.frames["template_add"]
+
+        self.frames["manage_templates"] = ManageTemplatesScreen(
+            self.container,
+            self.template_service,
+            self.sekousha_service,
+            on_back=self.show_template_add,
+        )
+        self.frames["manage_templates"].pack(fill=BOTH, expand=YES)
 
