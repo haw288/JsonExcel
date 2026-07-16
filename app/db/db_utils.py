@@ -13,7 +13,7 @@ def transaction(config):
     conn = get_connection(config)
     token = _db_conn.set(conn)
     try:
-        with conn: # psycopg2 manages commit/rollback here
+        with conn: # psycopg2 manages commit/rollback here #test
             yield conn
     finally:
         _db_conn.reset(token)
