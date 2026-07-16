@@ -1,6 +1,7 @@
 import warnings
 from openpyxl import load_workbook
 from openpyxl.utils import range_boundaries
+from core.drawing_preserver import graft_drawings
 
 warnings.filterwarnings('ignore', category=UserWarning, module='openpyxl')
 
@@ -75,3 +76,7 @@ class ExcelWriter:
                 sheet[cell] = value
 
         wb.save(output_file)
+
+        # openpyxl silently drops drawing shapes/text-boxes on save (though not
+        # plain embedded pictures) -- copy them back in from the template.
+        graft_drawings(template_file, output_file)

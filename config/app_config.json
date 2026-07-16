@@ -15,7 +15,7 @@
         "theme": "cosmo"
     },
     "api": {
-        "seikyuusho_url": " http://localhost:8080/tkz_gx18u10_wwp15341JavaPostgreSQL/com.tkzgx18u10wwp15341.aseikyuushojsondata",
+        "seikyuusho_url": " http://localhost:8080/tkz_gx18u10_wwp15341JavaPostgreSQL/com.tkzgx18u10wwp15341.atokyokoumuten",
         "soukatsu_url": " http://localhost:8080/tkz_gx18u10_wwp15341JavaPostgreSQL/com.tkzgx18u10wwp15341.asokatushojsondata",
         "update_url": "http://localhost:8080/tkz_gx18u10_wwp15341JavaPostgreSQL/com.tkzgx18u10wwp15341.aseikyuuhakkouatoshori",
         "sekousha_url": "http://localhost:8080/tkz_gx18u10_wwp15341JavaPostgreSQL/com.tkzgx18u10wwp15341.agetsekousha",

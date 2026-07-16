@@ -73,3 +73,27 @@ class TemplateRepository:
             template_id = self.save_template(template)
             self.save_sheets(template_id, sheets)
             return template_id
+
+    def update_template(self, template: Template):
+        query = """
+            UPDATE templates
+            SET sekousha_id = %s, file_name = %s, keiyaku_flag = %s, type = %s
+            WHERE template_id = %s
+        """
+        execute_query(self.config, query, (str(template.sekousha_id), template.file_name, template.keiyaku_flag, template.type, template.id))
+
+    def delete_template(self, template_id):
+        """Deletes the template row; sheets and mappings cascade at the DB level."""
+        query = "DELETE FROM templates WHERE template_id = %s"
+        execute_query(self.config, query, (template_id,))
+
+    def get_dependency_counts(self, template_id):
+        """Returns (sheet_count, mapping_count) for a template, used to warn before delete."""
+        query = """
+            SELECT COUNT(DISTINCT s.sheet_id), COUNT(m.mapping_id)
+            FROM sheets s
+            LEFT JOIN mappings m ON m.sheet_id = s.sheet_id
+            WHERE s.template_id = %s
+        """
+        row = execute_query(self.config, query, (template_id,), fetch_one=True)
+        return (row[0], row[1]) if row else (0, 0)

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Select-String -Path \"c:\\\\AI_Projects\\\\json-excel-app_20260703\\\\db_backup_shuuseiato.sql\" -Pattern \"^\\\\d+\\\\t\" -Encoding UTF8 | Select-Object -First 60 | ForEach-Object { $_.Line })"
+    ]
+  }
+}
