@@ -489,11 +489,7 @@ class MappingScreen(ttk.Frame):
             Messagebox.show_error("先にテンプレートを選択してください。", "エラー")
             return
             
-        is_kotei = Messagebox.show_question(
-            "固定項目を追加しますか？",
-            "項目の追加",
-            buttons=["いいえ:secondary", "はい:info"],
-            localize=False) == "はい"
+        is_kotei = Messagebox.yesno("固定項目を追加しますか？", "項目の追加") == "Yes"
 
         default_sheet_id = self.sheets[0]['id'] if self.sheets else None
         
@@ -535,11 +531,7 @@ class MappingScreen(ttk.Frame):
         self.render_page()
 
     def remove_row(self, idx):
-        if Messagebox.show_question(
-            "このマッピング行を削除しますか？",
-            "削除の確認",
-            buttons=["キャンセル:secondary", "OK:info"],
-            localize=False) == "OK":
+        if Messagebox.okcancel("このマッピング行を削除しますか？", "削除の確認") == "OK":
             self.mappings.pop(idx)
             if self.current_page > 0 and self.current_page * self.page_size >= len(self.mappings):
                 self.current_page -= 1
@@ -557,9 +549,5 @@ class MappingScreen(ttk.Frame):
             Messagebox.show_error(f"保存中にエラーが発生しました: {str(e)}", "エラー")
 
     def cancel_changes(self):
-        if Messagebox.show_question(
-            "未保存の変更を破棄しますか？",
-            "確認",
-            buttons=["キャンセル:secondary", "OK:info"],
-            localize=False) == "OK":
+        if Messagebox.okcancel("未保存の変更を破棄しますか？", "確認") == "OK":
             self.on_template_selected(None)
